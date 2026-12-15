@@ -2,14 +2,44 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/cribbage/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/cribbage/app-icon-180.png" />
+    <!-- The zoom is fixed at 1 (minimum-scale, shrink-to-fit): on an unfolded iPhone Duo the Home
+         Screen app's page is made wider than the area iOS reports (see main.js), and without
+         this iOS zooms the whole page out to fit instead of letting it fill the screen. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no, shrink-to-fit=no" />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Cribbage Duo" />
+    <link rel="manifest" href="/cribbage/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/cribbage/app-icon-180.png" />
+    <!-- Launch images for the Home Screen app. Without one that matches the phone exactly,
+         iOS shows a white screen for over a second at every start. All are flat #070b14.
+         Made by: node tools/app/make-splash.mjs -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/320x568@2x.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" /><!-- SE (1st) -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/375x667@2x.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" /><!-- SE (2nd, 3rd), 8 -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/414x736@3x.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- 8 Plus -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/375x812@3x.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- X, XS, 11 Pro, 12 mini, 13 mini -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/414x896@2x.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" /><!-- XR, 11 -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/414x896@3x.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- XS Max, 11 Pro Max -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/390x844@3x.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- 12, 13, 14, 16e -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/428x926@3x.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- 12 Pro Max, 13 Pro Max, 14 Plus -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/393x852@3x.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- 14 Pro, 15, 15 Pro, 16 -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/430x932@3x.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- 14 Pro Max, 15 Plus, 15 Pro Max, 16 Plus -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/402x874@3x.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- 16 Pro, 17, 17 Pro, 18 Pro -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/420x912@3x.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- Air -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/440x956@3x.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- 16 Pro Max, 17 Pro Max -->
+    <link rel="apple-touch-startup-image" href="/cribbage/splash/466x678@3x.png" media="(device-width: 466px) and (device-height: 678px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" /><!-- Duo, closed (measured in its Home Screen app: screen 466 x 678, ratio 3) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- The stylesheet arrives with the script. Until then the page must already be dark,
+         or a Home Screen launch flashes white. -->
+    <style>html,body{background:#070b14}</style>
     <title>Cribbage Duo — Spencer vs Kari</title>
-    <script type="module" crossorigin src="/cribbage/assets/index-DQkOamq8.js"></script>
-    <link rel="stylesheet" crossorigin href="/cribbage/assets/index-CDcJ7OV9.css">
+    <script type="module" crossorigin src="/cribbage/assets/index-cYrGs8nq.js"></script>
+    <link rel="stylesheet" crossorigin href="/cribbage/assets/index-Cd36kAus.css">
   </head>
   <body>
     <div id="app"></div>
