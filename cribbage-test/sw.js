@@ -24,12 +24,12 @@
  *     database, sign-in and everything else go straight to the network.
  */
 
-const VERSION = "9d53c4794f57";
+const VERSION = "edc89201034b";
 const FILES = [
   "app-icon-180.png",
   "assets/index-B4_BN6MQ.css",
-  "assets/index-Dtb1st1H.js",
-  "assets/web-DGKMZsya.js",
+  "assets/index-Bfd_z-Tm.js",
+  "assets/web-TGoJHnfN.js",
   "boards/driftwood.webp",
   "boards/obsidian.webp",
   "boards/walnut.webp",
